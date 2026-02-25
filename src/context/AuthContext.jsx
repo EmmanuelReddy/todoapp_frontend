@@ -20,11 +20,13 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const { data } = await API.post("/auth/login", { email, password });
-
+    console.log("Login response:", data);
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(data));
+    console.log("Stored token:", localStorage.getItem("token"));
     setUser(data);
-  };
+    return data;
+};
 
   const register = async (name, email, password) => {
     const { data } = await API.post("/auth/register", {

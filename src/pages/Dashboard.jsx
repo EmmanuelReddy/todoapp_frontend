@@ -27,6 +27,7 @@ function Dashboard() {
       }
     };
 
+    if (!localStorage.getItem("token")) return;
     loadData();
   }, []);
 
