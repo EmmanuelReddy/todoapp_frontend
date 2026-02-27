@@ -15,7 +15,9 @@ function TaskCard({ task, refresh }) {
   };
 
   const formatDate = (date) => {
-    return new Date(date).toLocaleString();
+    return new Date(date).toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata"
+    });
   };
 
   return (

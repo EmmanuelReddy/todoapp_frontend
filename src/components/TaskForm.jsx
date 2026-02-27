@@ -9,9 +9,15 @@ function TaskForm({ onTaskCreated }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    let formattedDeadline = null;
+
+    if (deadline) {
+      formattedDeadline = new Date(deadline).toISOString();
+    }
+
     await API.post("/tasks", {
       title,
-      deadline,
+      deadline: formattedDeadline,
       priority
     });
 
